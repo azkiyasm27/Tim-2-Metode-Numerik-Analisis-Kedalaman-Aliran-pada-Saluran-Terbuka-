@@ -106,11 +106,152 @@ Tebakan awal: bisection pada [1e-6, 10] m, Newton y0 = 0,5 m, secant y0 = 0,3 da
 
 ## 8. CARA MENJALANKAN KODE
 
+**Kebutuhan:** Python 3 dengan library NumPy, SciPy, Matplotlib, dan Pandas (daftar ada di `requirements.txt`).
+
+**Di laptop**
+
+```bash
+git clone https://github.com/USERNAME/NAMA-REPO
+cd NAMA-REPO
+pip install -r requirements.txt
+cd src
+python main.py
+```
+
+**Di Google Colab** (library sudah terpasang)
+
+```
+!git clone https://github.com/USERNAME/NAMA-REPO
+%cd NAMA-REPO/src
+!python main.py
+```
+
+Catatan:
+- Jalankan dari folder `src/` karena file kode saling memanggil dengan `from model import ...`.
+- Folder `hasil/` dibuat otomatis, berisi tabel (`.csv`), grafik (`.png`), dan log eksekusi.
+- Untuk mengganti ukuran saluran atau daftar debit, ubah angka di bagian atas `src/model.py`, lalu jalankan ulang.
+
 ## 9. RINGKASAN HASIL
+
+### 9.1 Kedalaman aliran tiap debit (tabel lengkap: `hasil/tabel_kedalaman.csv`)
+
+| Q (m3/s) | y (m) | Iter. bisection | Iter. Newton | Iter. secant | Froude |
+|---|---|---|---|---|---|
+| 0,15 | 0,2602 | 32 | 5 | 6 | 0,35 |
+| 0,3 | 0,3847 | 32 | 5 | 6 | 0,36 |
+| 0,5 | 0,5084 | 31 | 3 | 6 | 0,37 |
+| 0,8 | 0,6516 | 31 | 5 | 5 | 0,38 |
+| 1,0 | 0,7310 | 31 | 5 | 5 | 0,38 |
+
+Semua debit menghasilkan aliran subkritis dengan Froude 0,35 sampai 0,38 (batas KP-03: kurang dari 0,55) dan
+kecepatan 0,51 sampai 0,85 m/s (batas pasangan beton: 3 m/s). Kapasitas saluran pada y = H sekitar 1,87 m3/s,
+sehingga debit tertinggi tidak meluap dan masih menyisakan jagaan 0,269 m.
+
+### 9.2 Perbandingan konvergensi
+
+Rata-rata iterasi pada 15 debit sampai galat kurang dari 1e-8:
+
+| Metode | Rata-rata iterasi | Catatan |
+|---|---|---|
+| Bisection | 31,5 | Paling lambat, paling aman |
+| Newton Raphson | 4,5 | Paling cepat, butuh turunan |
+| Secant | 5,8 | Hampir secepat Newton, tanpa turunan |
+
+Grafik konvergensi ada di `hasil/konvergensi.png`.
+
+### 9.3 Kurva debit dan kedalaman
+
+![Kurva Q dan y](figures/kurva_Qy.md)
+
+Regresi pangkat: **y = 0,7376 Q^0,5449** (R2 pada ln y = 0,99971).
+
+Uji pada 7 debit yang tidak dipakai membangun kurva (`hasil/tabel_interpolasi.csv`):
+
+| Metode | RMSE (m) | Galat maksimum (%) |
+|---|---|---|
+| Spline kubik | 4,9e-5 | 0,021 |
+| Lagrange (8 titik) | 1,8e-4 | 0,070 |
+| Interpolasi linear | 1,3e-3 | 0,56 |
+| Regresi pangkat | 2,4e-3 | 0,62 |
+
+Spline kubik paling akurat. Lagrange sangat baik di tengah rentang tetapi galatnya paling besar di ujung.
+Regresi pangkat paling ringkas, namun hanya pendekatan karena penampang trapesium tidak persis berbentuk pangkat.
+
+### 9.4 Validasi
+
+| No | Pembanding | Hasil | Berkas |
+|---|---|---|---|
+| 1 | Contoh KP-03 Tabel A.2.2 dan A.2.3 (26 baris) | Selisih h paling besar 0,005 m | `tabel_validasi_kp03.csv` |
+| 2 | SciPy (`brentq`, `fsolve`) | Selisih di bawah 1e-15 m | `tabel_validasi_scipy.csv` |
+| 3 | Contoh Istiarto (saluran segiempat) | 1,793467 m, sama dengan slide | `tabel_validasi_istiarto.csv` |
+| 4 | Solusi analitik penampang segitiga | Galat relatif sekitar 3e-11 | `tabel_validasi_analitik_segitiga.csv` |
+| 5 | Uji bolak balik (pilih y, hitung Q, cari y kembali) | Bisection 3e-9 m, Newton dan secant di bawah 1e-14 m | `tabel_validasi_bolakbalik.csv` |
 
 ## 10. DOCUMENTATION
 
+### 10.1 Struktur repository
+
+```
+repo/
+├── README.md
+├── requirements.txt
+├── data/
+│   └── parameter.md
+├── src/
+│   ├── model.py
+│   ├── bisection.py
+│   ├── newton_secant.py
+│   ├── interpolasi_regresi.py
+│   ├── validasi.py
+│   └── main.py
+└── hasil/
+```
+
+### 10.2 Alur program
+
+```
+parameter.md -> model.py -> bisection.py / newton_secant.py -> interpolasi_regresi.py
+                                         |                              |
+                                         +---------> validasi.py <------+
+                                                         |
+                                                      main.py -> hasil/
+```
+
+`model.py` menyediakan rumus dan parameter, tiga metode akar mencari kedalaman, interpolasi dan regresi membuat
+kurva, `validasi.py` membuktikan hasil benar, dan `main.py` menjalankan semuanya.
+
+### 10.3 Berkas keluaran di folder `hasil/`
+
+| Berkas | Isi |
+|---|---|
+| `tabel_kedalaman.csv` | Kedalaman, iterasi, dan Froude untuk 15 debit |
+| `tabel_interpolasi.csv` | Uji interpolasi pada 7 debit uji |
+| `rmse_interpolasi.csv` | Galat gabungan tiap metode interpolasi |
+| `tabel_validasi_*.csv` | Lima tabel validasi (KP-03, SciPy, Istiarto, segitiga, bolak balik) |
+| `konvergensi.png` | Grafik galat tiap iterasi untuk tiga metode akar |
+| `kurva_Q_y.png` | Kurva debit dan kedalaman beserta galat tiap metode |
+| `log_eksekusi.txt` | Keluaran lengkap program |
+
+### 10.4 Grafik
+
+![Konvergensi](figures/kovergensi.md)
+
+![Kurva debit dan kedalaman](figures/kurva_Qy.md)
+
+### 10.5 Daftar simbol
+
+Daftar simbol lengkap dengan satuannya ada di [`data/parameter.md`](data/parameter.md), bagian 2.
+
 ## 11. KNOWN ISSUES
+
+| No | Kendala | Rencana penyelesaian |
+|---|---|---|
+| 1 | Lebar dasar, talud, dan kemiringan diambil dari baris saluran tanah (k = 35) KP-03, lalu k diganti 70 untuk beton. Prosedur KP-03 subbab 4.3.3 untuk saluran pasangan tidak diterapkan penuh | Dijelaskan sebagai komposisi tim. Jika waktu cukup, hitung ulang dengan prosedur 4.3.3 sebagai pembanding |
+| 2 | Talud 1:1 hanya berlaku untuk h di bawah 0,75 m (Tabel 4-3), sedangkan y maksimum 0,731 m, sehingga margin tipis | Tambahkan analisis variasi talud 1,5 pada bagian sensitivitas |
+| 3 | Jumlah iterasi Newton dan secant bergantung pada tebakan awal | Uji beberapa tebakan awal dan bandingkan hasilnya |
+| 4 | Bisection memakai rentang tetap [1e-6, 10] m, debit yang sangat besar butuh rentang lebih lebar | Perluas rentang atau cari batas atas otomatis |
+| 5 | Model hanya aliran seragam dan nilai n dianggap konstan terhadap kedalaman | Dicatat sebagai batasan, di luar cakupan tugas |
+| 6 | Nomor tabel dan halaman KP-03 serta Chow dibaca dari salinan PDF, salinan Chow berupa scan beresolusi rendah | Cocokkan dengan dokumen asli sebelum dikumpulkan |
 
 ## 12. REFERENSI
 
