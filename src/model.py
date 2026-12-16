@@ -12,7 +12,7 @@ G = 9.81        # gravitasi (m/s^2)
 KALIBRASI = [0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0]
 UJI = [0.175, 0.25, 0.35, 0.45, 0.55, 0.7, 0.9]
 
-ef luas(y, b=B, m=M):
+def luas(y, b=B, m=M):
     return (b + m * y) * y
 
 
