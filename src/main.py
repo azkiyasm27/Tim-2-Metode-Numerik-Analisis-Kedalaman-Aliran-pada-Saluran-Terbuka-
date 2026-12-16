@@ -160,4 +160,20 @@ rt.to_csv(os.path.join(HASIL, "tabel_validasi_bolakbalik.csv"), index=False)
 print("\n=== Uji bolak balik (y benar -> Q -> y hasil) ===")
 print(rt.to_string(index=False, float_format=lambda x: f"{x:.3e}" if x < 1e-3 else f"{x:.6f}"))
 
+# 6. Validasi terhadap contoh perhitungan KP-03 (Tabel A.2.2 dan A.2.3, hlm. 117) --
+# Masukan: Q, m, k (Strickler), I, b dari tabel. Dicari: h. Bandingkan dengan kolom h tabel.
+kp = []
+for garis, data in [("A", val.KP03_A), ("B", val.KP03_B)]:
+    for Q, mm, kk, I, bb, h_tab, v_tab in data:
+        h_hit = val.bisection_umum(Q, b=bb, m=mm, s=I, n=1.0 / kk)
+        v_hit = Q / ((bb + mm * h_hit) * h_hit)
+        kp.append({"garis": garis, "Q (m3/dt)": Q, "m": mm, "k": kk, "I": I, "b (m)": bb,
+                   "h tabel (m)": h_tab, "h hitung (m)": h_hit, "selisih h (m)": abs(h_hit - h_tab),
+                   "v tabel": v_tab, "v hitung": v_hit})
+kp = pd.DataFrame(kp)
+kp.to_csv(os.path.join(HASIL, "tabel_validasi_kp03.csv"), index=False)
+print("\n=== Validasi terhadap KP-03 Tabel A.2.2 dan A.2.3 ===")
+print(kp.to_string(index=False, float_format=lambda x: f"{x:.5f}"))
+print("Selisih h maksimum (m):", round(kp["selisih h (m)"].max(), 4))
+
 print("\nSelesai. Tabel dan grafik tersimpan di folder hasil/")
