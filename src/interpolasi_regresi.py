@@ -5,7 +5,8 @@ from scipy.interpolate import CubicSpline
 
 def linear(Qn, yn, Q):
     return np.interp(Q, Qn, yn)
-    def lagrange(Qn, yn, Q):
+    
+def lagrange(Qn, yn, Q):
     """Interpolasi Lagrange derajat (n-1) memakai seluruh titik."""
     Qn, yn = np.asarray(Qn, float), np.asarray(yn, float)
     hasil = []
