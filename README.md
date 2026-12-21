@@ -22,10 +22,10 @@
 | Minggu | Deskripsi Pekerjaan | PIC | Status |
 | :---: | :--- | :---: | :---: |
 | **Week P8** | Penentuan geometri penampang saluran, parameter kekasaran, dan skenario debit | All members | Done |
-| **Week P8** | Readme.md, Parameter.md, Model.py | Azkiya Satya Madyantara | Done |
-| **Week P9 - P12** | Bisection | Jihan Ariyanti | - |
+| **Week P8 - P12** | Readme.md, Parameter.md, Model.py, Bisection, Newton-Raphson, Validasi dan Hasil | Azkiya Satya Madyantara | Done |
+| **Week P9 - P12** | Bisection | Jihan Ariyanti | Done |
 | **Week P9 - P12** | Newton-Raphson | Galang Arya Ramadhan | - |
-| **Week P9 - P12** | Interpolasi & Regresi, Persamaaan.md | Vatlysius Markus Lumban Gaol | Done |
+| **Week P9 - P12** | Interpolasi & Regresi, Persamaaan.md, Validasi dan Hasil | Vatlysius Markus Lumban Gaol | Done |
 | **Week P9 - P12** | Validasi dan Hasil | Kafka Azraei Widiatmoko | - |
 
 ## 4. LATAR MASALAH
