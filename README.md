@@ -149,7 +149,7 @@ Grafik konvergensi ada di `hasil/konvergensi.png`.
 
 ### 9.3 Kurva debit dan kedalaman
 
-![Kurva Q dan y](kurva_Qy.md)
+![Kurva Q dan y](kurva_Qy.png)
 
 Regresi pangkat: **y = 0,7376 Q^0,5449** (R2 pada ln y = 0,99971).
 
@@ -223,9 +223,9 @@ kurva, `validasi.py` membuktikan hasil benar, dan `main.py` menjalankan semuanya
 
 ### 10.4 Grafik
 
-![Konvergensi](konvergensi.md)
+![Konvergensi](konvergensi.png)
 
-![Kurva debit dan kedalaman](kurva_Qy.md)
+![Kurva debit dan kedalaman](kurva_Qy.png)
 
 ### 10.5 Daftar simbol
 
