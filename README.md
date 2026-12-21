@@ -1,50 +1,32 @@
-
-
 # Analisis Kedalaman Aliran pada Saluran Terbuka
-
-
-
-
 
 ## 1. PROJECT INFORMATION
 
 - Project Title       : Analisis Kedalaman Aliran pada Saluran Terbuka
-
-- Course            : Metode Numerik (Semester Ganjil 2026/2027)
-
-- Group Number      : Kelompok 2
-
-- Project Description : Tugas Besar Metode Numerik (Tim 2) : menentukan kedalaman aliran normal pada saluran tebuka dari persamaan Manning yang nonlinier. Membandingkan konvergensi bisection, Newton-Raphson, dan secant, menyusun kurva debit dan kedalaman dengan interpolasi dan regresi.
-
-
-
-
-
-
+- Course              : Metode Numerik (Semester Ganjil 2026/2027)
+- Group Number        : Kelompok 2
+- Project Description : Tugas Besar Metode Numerik (Tim 2): menentukan kedalaman aliran normal pada saluran terbuka dari persamaan Manning yang nonlinier. Ukuran saluran mengacu pada contoh perhitungan KP-03. Membandingkan konvergensi bisection, Newton Raphson, dan secant, menyusun kurva debit dan kedalaman dengan interpolasi dan regresi, serta memvalidasi hasil terhadap tabel KP-03, SciPy, solusi analitik, dan contoh referensi.
 
 ## 2. TEAM
 
 | No | Nama Lengkap | GitHub | Tugas / Bagian | NIM |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | AZKIYA SATYA MADYANTARA | [@azkiyasm27](https://github.com) | Readme.md , Parameter.md, Model.py | 20250204048 |
-| 2 | VATLYSIUS MARKUS LUMBAN GAOL | [@vatlysiusmarkus-eng](https://github.com) | Bisection | 20250204056 |
-| 3 | JIHAN ARIYANTI | [@aryntijihan25-ops](https://github.com) | Newton-Raphson | 20250204037 |
-| 4 | GALANG ARYA RAMADHAN | [@galangganteng123](https://github.com) | Interpolasi & Regresi | 20250204022 |
+| 1 | AZKIYA SATYA MADYANTARA | [@azkiyasm27](https://github.com) | Readme.md, Parameter.md, Model.py | 20250204048 |
+| 2 | VATLYSIUS MARKUS LUMBAN GAOL | [@vatlysiusmarkus-eng](https://github.com) | Interpolasi dan Regresi | 20250204056 |
+| 3 | JIHAN ARIYANTI | [@aryntijihan25-ops](https://github.com) | Bisection | 20250204037 |
+| 4 | GALANG ARYA RAMADHAN | [@galangganteng123](https://github.com) | Newton-Raphson | 20250204022 |
 | 5 | KAFKA AZRAEI WIDIATMOKO | [@kafkaazraei-av](https://github.com) | Validasi dan Hasil | 20250204057 |
-
-
-
 
 ## 3. PROJECT PROGRESS
 
 | Minggu | Deskripsi Pekerjaan | PIC | Status |
 | :---: | :--- | :---: | :---: |
-| **Week P8** | Penentuan geometri penampang saluran, parameter kekasaran, dan skenario debit | All members | In progress |
-| **Week P8** | Readme.md , Parameter.md, Model.py | Azkiya Satya Madyantara | In progress |
-| **Week P9 - P12** | Bisection | Jihan Ariyanti | In progress |
-| **Week P9 - P12** | Newton-Raphson | Galang Arya Ramadhan | In progress |
-| **Week P9 - P12** | Interpolasi & Regresi | Vatlysius Markus Lumban Gaol | In progress |
-| **Week P9 - P12** | Validasi dan Hasil | Kafka Azraei Widiatmoko | In progress |
+| **Week P8** | Penentuan geometri penampang saluran, parameter kekasaran, dan skenario debit | All members | Done |
+| **Week P8** | Readme.md, Parameter.md, Model.py | Azkiya Satya Madyantara | Done |
+| **Week P9 - P12** | Bisection | Jihan Ariyanti | - |
+| **Week P9 - P12** | Newton-Raphson | Galang Arya Ramadhan | - |
+| **Week P9 - P12** | Interpolasi & Regresi, Persamaaan.md | Vatlysius Markus Lumban Gaol | Done |
+| **Week P9 - P12** | Validasi dan Hasil | Kafka Azraei Widiatmoko | - |
 
 ## 4. LATAR MASALAH
 
@@ -55,16 +37,22 @@ dicari. Hubungan Q dan y tidak linier sehingga y tidak bisa dicari dengan aljaba
 ## 5. ASUMSI & DATA YANG DIPAKAI
 
 Rincian, justifikasi, nomor tabel sumber, dan daftar simbol ada di [`data/parameter.md`](data/parameter.md).
+Penurunan persamaan dan hasil kedalaman per debit ada di [`data/persamaan.md`](data/persamaan.md).
 
-| Parameter | Nilai | Dasar |
+| Parameter | Nilai | Sumber di KP-03 |
 |---|---|---|
 | Penampang | Trapesium | KP-03 |
-| Lebar dasar b | 1,0 m | b/h = 1,44 pada Q maks (KP-03 Tabel A.2.1) |
-| Talud m | 1,0 | KP-03 Tabel 4-3 (h < 0,75 m) |
-| Kemiringan dasar S | 0,0005 | Orde kemiringan KP-03 Tabel A.2.2, Froude < 0,55 |
-| Strickler k, Manning n | 70, n = 1/70 = 0,0143 | KP-03 subbab 4.3.2 (pasangan beton) |
-| Tinggi saluran H | 0,9 m | y maks 0,696 m + jagaan 0,20 m (KP-03 Tabel 4-4) |
-| Debit | 0,15 sampai 1,0 m3/s | Mengikuti rentang Tabel A.2.1 KP-03 |
+| Lebar dasar b | 0,88 m | Tabel A.2.2 Garis A, baris Q = 0,50, hlm. 117 |
+| Talud m | 1,0 | Tabel A.2.2 baris yang sama, sesuai Tabel 4-3 (h < 0,75 m) |
+| Kemiringan dasar S (= I di KP-03) | 0,0005 | Tabel A.2.2 baris yang sama (0,50 x 10^-3) |
+| Strickler k, Manning n | 70, n = 1/70 = 0,0143 | Subbab 4.3.2 (pasangan beton) |
+| Tinggi jagaan F1 | 0,20 m | Tabel 4-4, kolom Pasangan (F1) |
+| Tinggi saluran H | 1,0 m | y maks 0,731 m + F1 0,20 m = 0,931 m, dibulatkan ke 1,0 m |
+| Debit | 0,15 sampai 1,0 m3/s | Skenario tim |
+
+Baris Q = 0,50 pada Tabel A.2.2 adalah saluran tanah (k = 35). Tim memakai b, m, dan I dari baris itu lalu mengganti
+k menjadi 70 untuk pasangan beton, sehingga gabungan ini adalah komposisi tim. Kedalaman air y pada model ini sama
+dengan h (tinggi air) di KP-03. Tinggi saluran H adalah y ditambah tinggi jagaan.
 
 Asumsi: aliran seragam permanen (kedalaman normal), saluran prismatik, n konstan terhadap kedalaman.
 
@@ -161,7 +149,7 @@ Grafik konvergensi ada di `hasil/konvergensi.png`.
 
 ### 9.3 Kurva debit dan kedalaman
 
-![Kurva Q dan y](figures/kurva_Qy.md)
+![Kurva Q dan y](hasil/kurva_Q_y.png)
 
 Regresi pangkat: **y = 0,7376 Q^0,5449** (R2 pada ln y = 0,99971).
 
@@ -196,7 +184,8 @@ repo/
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   └── parameter.md
+│   ├── parameter.md
+│   └── persamaan.md
 ├── src/
 │   ├── model.py
 │   ├── bisection.py
@@ -234,13 +223,13 @@ kurva, `validasi.py` membuktikan hasil benar, dan `main.py` menjalankan semuanya
 
 ### 10.4 Grafik
 
-![Konvergensi](figures/kovergensi.md)
+![Konvergensi](hasil/konvergensi.png)
 
-![Kurva debit dan kedalaman](figures/kurva_Qy.md)
+![Kurva debit dan kedalaman](hasil/kurva_Q_y.png)
 
 ### 10.5 Daftar simbol
 
-Daftar simbol lengkap dengan satuannya ada di [`data/parameter.md`](data/parameter.md), bagian 2.
+Daftar simbol lengkap dengan satuannya ada di [`data/parameter.md`](data/parameter.md), bagian 3.
 
 ## 11. KNOWN ISSUES
 
@@ -255,10 +244,9 @@ Daftar simbol lengkap dengan satuannya ada di [`data/parameter.md`](data/paramet
 
 ## 12. REFERENSI
 
-1. Kementerian Pekerjaan Umum, Ditjen Sumber Daya Air (2013). Standar Perencanaan Irigasi, KP-03 Saluran.
+1. Direktorat Jenderal Sumber Daya Air (2013). Standar Perencanaan Irigasi, Kriteria Perencanaan Bagian Saluran (KP-03). Jakarta: Kementerian Pekerjaan Umum.
 2. Chow, V.T. (1959). Open-Channel Hydraulics. McGraw-Hill. Tabel 5-6.
 3. Shirley, E.D. dan Lopes, V.L. (1991). Normal-Depth Calculations in Complex Channel Sections. Journal of Irrigation and Drainage Engineering 117(2), 220 sampai 232.
 4. Istiarto (UGM). Akar Persamaan, catatan kuliah Metode Numerik.
-5. Chapra, S.C. Applied Numerical Methods with MATLAB for Engineers and Scientists, 4th ed.
-
-
+5. Chapra, S.C. Applied Numerical Methods with MATLAB for Engineers and Scientists, 4th ed.: bisection (5.4), Newton Raphson (6.2), secant (6.3), Brent (6.4), Lagrange (17.3), osilasi interpolasi (17.5), spline kubik (18.4), linearisasi regresi (14.4).
+6. Dokumentasi SciPy.
