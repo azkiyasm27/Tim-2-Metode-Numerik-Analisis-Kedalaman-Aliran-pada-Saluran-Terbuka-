@@ -1,1 +1,1 @@
-<img width="1650" height="600" alt="kurva_Q_y" src="https://github.com/user-attachments/assets/1acc7c47-c126-4cb4-898c-b97a72897c18" />
+<img width="1650" height="600" alt="kurva_Q_y" src="https://github.com/user-attachments/assets/bd3887af-b60b-483a-a464-8bd15577bc1a" />
