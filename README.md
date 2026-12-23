@@ -9,13 +9,13 @@
 
 ## 2. TEAM
 
-| No | Nama Lengkap | GitHub | Tugas / Bagian | NIM |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | AZKIYA SATYA MADYANTARA | [@azkiyasm27](https://github.com) | Readme.md, Parameter.md, Model.py | 20250204048 |
-| 2 | VATLYSIUS MARKUS LUMBAN GAOL | [@vatlysiusmarkus-eng](https://github.com) | Interpolasi dan Regresi | 20250204056 |
-| 3 | JIHAN ARIYANTI | [@aryntijihan25-ops](https://github.com) | Bisection | 20250204037 |
-| 4 | GALANG ARYA RAMADHAN | [@galangganteng123](https://github.com) | Newton-Raphson | 20250204022 |
-| 5 | KAFKA AZRAEI WIDIATMOKO | [@kafkaazraei-av](https://github.com) | Validasi dan Hasil | 20250204057 |
+| No | Nama Lengkap |  Username GitHub | Tugas / Bagian | NIM | Posisi |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| 1 | AZKIYA SATYA MADYANTARA | [@azkiyasm27](https://github.com) | Readme.md, Parameter.md, Model.py | 20250204048 | Ketua |
+| 2 | VATLYSIUS MARKUS LUMBAN GAOL | [@vatlysiusmarkus-eng](https://github.com) | Interpolasi dan Regresi | 20250204056 | Anggota |
+| 3 | JIHAN ARIYANTI | [@aryntijihan25-ops](https://github.com) | Bisection | 20250204037 | Anggota |
+| 4 | GALANG ARYA RAMADHAN | [@galangganteng123](https://github.com) | Newton-Raphson | 20250204022 | Anggota | 
+| 5 | KAFKA AZRAEI WIDIATMOKO | [@kafkaazraei-av](https://github.com) | Validasi dan Hasil | 20250204057 | Anggota |
 
 ## 3. PROJECT PROGRESS
 
